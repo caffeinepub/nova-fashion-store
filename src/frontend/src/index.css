@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Warm cream palette */
+    --background: 0.964 0.009 75;
+    --foreground: 0.14 0 0;
+    --card: 0.964 0.009 75;
+    --card-foreground: 0.14 0 0;
+    --popover: 0.98 0.005 75;
+    --popover-foreground: 0.14 0 0;
+
+    /* Panel slightly darker warm gray */
+    --panel: 0.93 0.009 75;
+
+    /* Primary = near-black CTA */
+    --primary: 0.12 0 0;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.93 0.009 75;
+    --secondary-foreground: 0.14 0 0;
+
+    --muted: 0.93 0.009 75;
+    --muted-foreground: 0.43 0 0;
+
+    --accent: 0.93 0.009 75;
+    --accent-foreground: 0.14 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.86 0.008 75;
+    --input: 0.86 0.008 75;
+    --ring: 0.43 0 0;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.93 0.009 75;
+    --sidebar-foreground: 0.14 0 0;
+    --sidebar-primary: 0.12 0 0;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.93 0.009 75;
+    --sidebar-accent-foreground: 0.14 0 0;
+    --sidebar-border: 0.86 0.008 75;
+    --sidebar-ring: 0.43 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", "General Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-store {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .nav-link-underline {
+    position: relative;
+  }
+  .nav-link-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+  .nav-link-underline:hover::after,
+  .nav-link-underline.active::after {
+    transform: scaleX(1);
+  }
+}
